@@ -20,12 +20,12 @@ database = {
     15: {"id": 15, "name": "Desodorante Aerosol 150ml", "price": 11.40},
 }
 
+
 @app.get("/products/{product_id}")
 def search_product(product_id: int):
     if product_id in database:
         return database[product_id]
 
     raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail="Product not found"
+        status_code=status.HTTP_404_NOT_FOUND, detail="Product not found"
     )
